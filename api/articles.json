@@ -1,5 +1,52 @@
 [
   {
+    "id": "dlog-753ba4f39fd14b20",
+    "slug": "review-of-documented-uap-file-release-program-from-the-department-of-war",
+    "title": "Review of Documented UAP File Release Program from the Department of War",
+    "date": "2026-08-10",
+    "event_date": "2026-05-08",
+    "author": "Project D-LOG Local AI",
+    "category": "UAP Investigation",
+    "excerpt": "Multiple sources confirm the Department of War has conducted a series of scheduled public releases of historical UAP-related files throughout 2026, documenting reports from various dates.",
+    "readTime": "3 min read",
+    "body": "### What happened\nMultiple media outlets and the U.S. Department of War reported a pattern of scheduled public releases of historical UAP files during 2026. The releases covered various reports and records concerning unidentified aerial phenomena.\n\n### Evidence so far\n*   **Documentation:** The U.S. Department of War maintains a public portal detailing these releases. \n*   **Media Reporting:** Reports detail initial file releases on May 8, June 12, and July 10, 2026. These releases provided both documents and videos for public review.\n*   **Content:** The released material includes descriptions of objects such as spinning discs, glowing orbs, and irregularly shaped objects.\n\n### What is not established\n*   **Explanations:** Independent sources repeatedly caution that the released material constitutes reports of historical sightings, but does not provide conclusive evidence or definitive explanations for the phenomena described.\n*   **Full Context:** Access to complete, unredacted underlying records necessary for technical analysis remains unavailable.\n\n### Why it matters\nThis ongoing release program formalizes the documentation of UAP encounters within the public record, allowing researchers to review government-archived historical reports and understand the scope of the data being made public.",
+    "ai_summary": "The Department of War has made multiple scheduled releases of historical UAP files in 2026, with releases reported on May 8, June 12, and July 10. Independent sources corroborate that these releases provide records of reported events, but the material itself does not establish conclusive evidence of extraordinary explanations or government cover-ups.",
+    "ai_confidence": "Moderate",
+    "ai_key_findings": [
+      "The U.S. Department of War has published multiple releases of declassified UAP files in 2026, including reports on May 8, June 12, and July 10, according to multiple reports.",
+      "Independent reporting distinguishes the release of historical reports from definitive proof of extraordinary explanations or government conspiracy.",
+      "The released files reportedly describe various objects, including spinning discs, glowing orbs, and objects shaped like a potato."
+    ],
+    "source_urls": [
+      "https://www.war.gov/News/Releases/Search/ufo/",
+      "https://www.cbsnews.com/news/ufo-files-4th-release-pentagon/",
+      "https://apnews.com/article/34c2a9b294e94a972f352df42c4a17ae",
+      "https://www.theguardian.com/us-news/2026/may/08/pentagon-ufo-files"
+    ],
+    "images": [
+      {
+        "src": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/07/10/61b46137-3047-4055-8327-27ff49d151de/thumbnail/1200x630/0dd2c652c21a1fbe25c6c8c41c43cd26/screenshot-2026-07-10-at-10-18-20-am.png",
+        "alt": "Review of Documented UAP File Release Program from the Department of War",
+        "caption": "Publisher-selected source image; follow the credit link for context.",
+        "credit": "cbsnews.com",
+        "source_url": "https://www.cbsnews.com/news/ufo-files-4th-release-pentagon/"
+      }
+    ],
+    "connections": [],
+    "connection_overview": "Automated archive connections have not yet been editorially confirmed.",
+    "location": "Unknown",
+    "location_precision": "unknown",
+    "latitude": null,
+    "longitude": null,
+    "points_of_interest": [],
+    "matched_topics": [
+      "uap_ufo",
+      "government_disclosure"
+    ],
+    "research_model": "gemma4:e4b via alderaan.home",
+    "review_status": "preliminary"
+  },
+  {
     "id": "c3486cb6bcaf81e8",
     "slug": "uap-disclosure-analyzing-the-convergence-of-government-records-political-advocac",
     "title": "UAP Disclosure: Analyzing the Convergence of Government Records, Political Advocacy, and Anomalous Testimony",
