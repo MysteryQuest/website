@@ -601,8 +601,17 @@
         }
       }
 
+      function pointToStaticPage(article) {
+        // Static, crawlable copy built by tools/seo/build_article_pages.py
+        const staticUrl = `https://unverifiedfile.com/articles/${encodeURIComponent(article.slug)}.html`;
+        document.querySelector('link[rel="canonical"]').setAttribute("href", staticUrl);
+        document.querySelector('meta[property="og:url"]').setAttribute("content", staticUrl);
+        document.querySelector('meta[property="twitter:url"]').setAttribute("content", staticUrl);
+      }
+
       async function renderArticle(article) {
-        document.title = `${article.title} - The Unverified File`;
+        pointToStaticPage(article);
+        document.title = `${article.title} | The Unverified File`;
         document
           .querySelector('meta[name="description"]')
           .setAttribute(

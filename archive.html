@@ -106,6 +106,14 @@
     <script data-forgeweb-analytics>window.FW_ANALYTICS={"site": "unverifiedfile", "collector": "https://forgeweb-analytics.forgeweb-analytics-worker.workers.dev/collect"};
 /*! ForgeWeb Analytics | no cookies, no storage, no personal data */
 (function(w,d,n){var s=d.currentScript,c=w.FW_ANALYTICS||{};function a(k){return s&&s.getAttribute("data-"+k)}var t=c.site||a("site"),U=c.collector||a("collector"),L=c.local||(s&&s.hasAttribute("data-local"));if(!t||!U||n.webdriver)return;if(!L&&/^(localhost|127\.|\[::1\]|0\.0\.0\.0)/.test(location.hostname))return;function S(p){var l=location,q=new URLSearchParams(l.search),u={},r="";["source","medium","campaign","term","content"].forEach(function(k){var v=q.get("utm_"+k);if(v)u[k]=v.slice(0,100)});try{var h=new URL(d.referrer).hostname;if(h!==l.hostname)r=h}catch(e){}var b=JSON.stringify({s:t,p:p||l.pathname,r:r,u:u,w:screen.width});if(!(n.sendBeacon&&n.sendBeacon(U,new Blob([b],{type:"text/plain"}))))fetch(U,{method:"POST",body:b,keepalive:true,credentials:"omit"}).catch(function(){})}if(d.visibilityState==="prerender"){d.addEventListener("visibilitychange",function f(){if(d.visibilityState!=="prerender"){d.removeEventListener("visibilitychange",f);S()}})}else S();w.fwa=S})(window,document,navigator);</script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5115VTJEF0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-5115VTJEF0");
+    </script>
   </head>
   <body class="text-gray-100">
     <div id="header-container"></div>
@@ -302,7 +310,7 @@
           grid.innerHTML = articles
             .map(
               (article, index) => `
-                    <a href="article.html?slug=${encodeURIComponent(article.slug)}" class="case-card rounded-xl overflow-hidden group">
+                    <a href="articles/${encodeURIComponent(article.slug)}.html" class="case-card rounded-xl overflow-hidden group">
                         <img class="case-image w-full" src="${safeImage(article.images?.[0]?.src)}" alt="${escapeHtml(article.images?.[0]?.alt || article.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='splash.webp'">
                         <div class="p-6">
                             <div class="flex justify-between gap-4 mb-3 text-xs"><span class="archive-kicker text-matrix-green">D-LOG ${String(index + 1).padStart(3, "0")}</span><span class="text-gray-500">${escapeHtml(article.readTime)}</span></div>
