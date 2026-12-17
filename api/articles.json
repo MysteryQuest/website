@@ -1,5 +1,70 @@
 [
   {
+    "id": "dlog-b9d4269928cf1854",
+    "slug": "charges-filed-in-connection-with-alex-pretti-s-death-in-minneapolis",
+    "title": "Charges Filed in Connection with Alex Pretti's Death in Minneapolis",
+    "date": "2026-12-17",
+    "event_date": "2026-12-15",
+    "author": "Project D-LOG Local AI",
+    "category": "Debunked Claim",
+    "excerpt": "Multiple news sources report that a federal agent has been charged with murder following the shooting death of Alex Pretti in Minneapolis.",
+    "readTime": "3 min read",
+    "body": "### What was claimed\nMultiple reports indicate that a federal agent was charged with murder following the shooting death of Alex Pretti in Minneapolis, with the incident linked to protests over immigration enforcement.\n\n### What the evidence shows\nThe evidence packet shows that multiple major news outlets (AP, CNN, The Guardian) report that Minnesota prosecutors have charged a federal agent with second-degree murder in connection with Alex Pretti's death. The shooting is linked to protests regarding immigration enforcement.\n\n### How we know\nThis information is drawn from multiple reports published by AP News, CNN, and The Guardian, which all cover the charging of a federal agent with murder in relation to the shooting death of Alex Pretti in Minneapolis. The evidence packet notes that while the core event and charges are consistent, there are minor variations in reporting, such as whether the legal action is described as 'charges' or a 'nationwide arrest warrant.'\n\n### Why it spread\nThe claim appears to have spread through multiple news reports covering the legal proceedings following the shooting incident.",
+    "ai_summary": "Multiple news outlets report that Minnesota prosecutors have charged a federal agent with second-degree murder related to the shooting death of Alex Pretti. The incident reportedly occurred during protests concerning immigration enforcement in Minneapolis. While the core event and charges are reported across several sources, there are minor discrepancies regarding the exact legal status (charges vs. arrest warrant) and Pretti's profession.",
+    "ai_confidence": "Moderate",
+    "ai_key_findings": [
+      "Minnesota prosecutors charged a federal agent with second-degree murder in the death of Alex Pretti. (The Guardian)",
+      "A U.S. Border Patrol agent has been charged with murder for shooting Alex Pretti during protests in Minneapolis. (apnews.com)",
+      "The charges involve second-degree murder. (cnn.com, theguardian.com)"
+    ],
+    "source_urls": [
+      "https://www.snopes.com/collections/alex-pretti-murder-charges-filed/",
+      "https://apnews.com/article/immigration-shooting-charges-pretti-13f220fdaea462e9448726674133181d",
+      "https://www.cnn.com/2026/12/15/us/alex-pretti-killing-charges-minneapolis",
+      "https://www.theguardian.com/us-news/2026/dec/15/alex-pretti-jesus-ochoa-charge-murder"
+    ],
+    "images": [
+      {
+        "src": "https://mediaproxy.snopes.com/width/1200/https://media.snopes.com/2026/12/memorial_to_alex_pretti.jpg",
+        "alt": "Charges Filed in Connection with Alex Pretti's Death in Minneapolis",
+        "caption": "Publisher-selected source image; follow the credit link for context.",
+        "credit": "snopes.com",
+        "source_url": "https://www.snopes.com/collections/alex-pretti-murder-charges-filed/"
+      }
+    ],
+    "connections": [],
+    "connection_overview": "Automated archive connections have not yet been editorially confirmed.",
+    "location": "Minneapolis",
+    "location_precision": "city",
+    "latitude": 44.9772995,
+    "longitude": -93.2654692,
+    "points_of_interest": [
+      {
+        "name": "Minneapolis",
+        "role": "The city where Alex Pretti was shot and where the charges were filed.",
+        "description": "",
+        "latitude": 44.9772995,
+        "longitude": -93.2654692
+      }
+    ],
+    "matched_topics": [
+      "conspiracy_analysis"
+    ],
+    "research_model": "gemma4:e4b via alderaan.home",
+    "review_status": "preliminary",
+    "evidence_confidence": "debunked",
+    "editorial_track": "debunk",
+    "claim_type": "verified_fact",
+    "corroboration_verdict": "weakly_corroborated",
+    "corroboration_score": 0.7,
+    "independent_source_domains": [
+      "apnews.com",
+      "cnn.com",
+      "snopes.com",
+      "theguardian.com"
+    ]
+  },
+  {
     "id": "dlog-f175129e200f41df",
     "slug": "satellite-imagery-and-reports-document-road-and-construction-activity-in-big-bend-national-park",
     "title": "Satellite Imagery and Reports Document Road and Construction Activity in Big Bend National Park",
