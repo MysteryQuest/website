@@ -6,7 +6,7 @@
     "date": "2026-12-17",
     "event_date": "2026-12-15",
     "author": "Project D-LOG Local AI",
-    "category": "Debunked Claim",
+    "category": "Legal reporting",
     "excerpt": "Multiple news sources report that a federal agent has been charged with murder following the shooting death of Alex Pretti in Minneapolis.",
     "readTime": "3 min read",
     "body": "### What was claimed\nMultiple reports indicate that a federal agent was charged with murder following the shooting death of Alex Pretti in Minneapolis, with the incident linked to protests over immigration enforcement.\n\n### What the evidence shows\nThe evidence packet shows that multiple major news outlets (AP, CNN, The Guardian) report that Minnesota prosecutors have charged a federal agent with second-degree murder in connection with Alex Pretti's death. The shooting is linked to protests regarding immigration enforcement.\n\n### How we know\nThis information is drawn from multiple reports published by AP News, CNN, and The Guardian, which all cover the charging of a federal agent with murder in relation to the shooting death of Alex Pretti in Minneapolis. The evidence packet notes that while the core event and charges are consistent, there are minor variations in reporting, such as whether the legal action is described as 'charges' or a 'nationwide arrest warrant.'\n\n### Why it spread\nThe claim appears to have spread through multiple news reports covering the legal proceedings following the shooting incident.",
@@ -52,7 +52,7 @@
     ],
     "research_model": "gemma4:e4b via alderaan.home",
     "review_status": "preliminary",
-    "evidence_confidence": "debunked",
+    "evidence_confidence": "unverified",
     "editorial_track": "debunk",
     "claim_type": "verified_fact",
     "corroboration_verdict": "weakly_corroborated",
@@ -62,7 +62,8 @@
       "cnn.com",
       "snopes.com",
       "theguardian.com"
-    ]
+    ],
+    "label_note": "The original routing label did not establish a refutation. No claim-level verdict assigned."
   },
   {
     "id": "dlog-f175129e200f41df",

@@ -17,6 +17,13 @@
 
   async function summaries(targets) {
     if (!targets.length) return new Map();
+    if (targets.length > 12) {
+      const combined = new Map();
+      for (let i=0; i<targets.length; i+=12) {
+        for (const [key,value] of await summaries(targets.slice(i,i+12))) combined.set(key,value);
+      }
+      return combined;
+    }
     const response = await fetch(
       `${API}?targets=${encodeURIComponent(targets.map((target) => key(target.type, target.id)).join(","))}`,
     );
@@ -76,7 +83,7 @@
                 body: JSON.stringify({ vote: button.dataset.communityVote }),
               },
             );
-            if (!response.ok) throw new Error("Vote was not saved");
+            if (!response.ok) throw new Error(response.status === 429 ? "Voting limit reached. Try again later." : "Vote was not saved");
             const data = await response.json();
             root
               .querySelectorAll(
@@ -109,10 +116,12 @@
     const type = options.type;
     const id = options.id;
     host.classList.add("community-panel");
-    host.innerHTML = `<div class="community-heading"><div><p class="community-kicker">Community review</p><h2>Vote and discuss</h2><p>Votes are signals, not factual findings.</p></div><div class="community-totals" data-summary></div></div><div class="community-votes"><button type="button" data-vote="real">✓ Vote real</button><button type="button" data-vote="hoax">? Vote hoax</button></div><div class="community-bar" aria-hidden="true"><span></span></div><section class="community-comments"><h3>Comments <span data-comment-count></span></h3><div data-comments><p class="community-muted">Loading comments…</p></div><form data-comment-form><label>Display name<input name="author_name" maxlength="80" required></label><label>Comment<textarea name="body" maxlength="2000" rows="4" required></textarea></label><input class="community-honeypot" name="website" tabindex="-1" autocomplete="off"><fieldset><legend>Verification</legend><label><input type="radio" name="verification" value="spam" checked> Pass a spam test</label><label><input type="radio" name="verification" value="social"> Verify Bluesky, X, or Reddit</label></fieldset><div data-spam-test></div><div data-social hidden><label>Network<select name="social_provider"><option value="bluesky">Bluesky</option><option value="x">X</option><option value="reddit">Reddit</option></select></label><label>Short-lived account access token<input name="social_token" type="password" autocomplete="off"></label><p class="community-muted">Used once to confirm the account and never stored.</p></div><button type="submit">Post verified comment</button><p data-form-status class="community-muted" role="status"></p></form></section>`;
+    host.innerHTML = `<div class="community-heading"><div><p class="community-kicker">Community review</p><h2>Vote and discuss</h2><p>Votes are signals, not factual findings.</p></div><div class="community-totals" data-summary></div></div><div class="community-votes"><button type="button" data-vote="real">✓ Vote real</button><button type="button" data-vote="hoax">? Vote hoax</button></div><div class="community-bar" aria-hidden="true"><span></span></div><section class="community-comments"><h3>Comments <span data-comment-count></span></h3><div data-comments><p class="community-muted">Loading comments…</p></div><form data-comment-form><label>Display name<input name="author_name" maxlength="80" required></label><label>Comment<textarea name="body" maxlength="2000" rows="4" required></textarea></label><input class="community-honeypot" name="website" tabindex="-1" autocomplete="off"><p class="community-muted">Share an observation or a source. Two links maximum. Leave out private information.</p><div data-spam-test></div><button type="submit" disabled>Send for review</button><p data-form-status class="community-muted" role="status"></p></form></section>`;
     const commentsNode = host.querySelector("[data-comments]");
     const statusNode = host.querySelector("[data-form-status]");
     let turnstileWidget = null;
+    const submit = host.querySelector('[type="submit"]');
+    let moderated = false;
 
     const render = (data) => {
       host.querySelector("[data-summary]").innerHTML = totalsMarkup(data);
@@ -125,7 +134,7 @@
         ? data.comments
             .map(
               (comment) =>
-                `<article><div><strong>${esc(comment.author_name)}</strong><span>${esc(comment.verification_method === "turnstile" ? "spam checked" : `verified on ${comment.verification_method}`)}${comment.verified_account ? ` · @${esc(comment.verified_account)}` : ""}</span></div><p>${esc(comment.body).replace(/\n/g, "<br>")}</p><time datetime="${esc(comment.created_at)}">${new Date(comment.created_at).toLocaleString()}</time></article>`,
+                `<article><div><strong>${esc(comment.author_name)}</strong><span>${esc(comment.verification_method === "moderated" ? "editor approved" : comment.verification_method === "turnstile" ? "spam checked" : `verified on ${comment.verification_method}`)}${comment.verified_account ? ` · @${esc(comment.verified_account)}` : ""}</span></div><p>${esc(comment.body).replace(/\n/g, "<br>")}</p><time datetime="${esc(comment.created_at)}">${new Date(comment.created_at).toLocaleString()}</time></article>`,
             )
             .join("")
         : '<p class="community-muted">No comments yet. Start the evidence-minded discussion.</p>';
@@ -135,10 +144,16 @@
       if (!response.ok) throw new Error("Community discussion is unavailable");
       const data = await response.json();
       render(data);
-      if (data.turnstile_site_key) setupTurnstile(data.turnstile_site_key);
-      else
-        host.querySelector("[data-spam-test]").innerHTML =
-          '<p class="community-muted">Spam test is not configured. Use social verification.</p>';
+      moderated = !data.turnstile_site_key && data.moderation_available === true;
+      submit.disabled = !(moderated || data.turnstile_site_key);
+      if (data.turnstile_site_key) {
+        submit.textContent = "Post comment";
+        setupTurnstile(data.turnstile_site_key);
+      } else {
+        host.querySelector("[data-spam-test]").textContent = moderated
+          ? "An editor will check your comment before it appears."
+          : "Commenting is currently unavailable. Voting is still open.";
+      }
     };
     const setupTurnstile = (siteKey) => {
       const draw = () => {
@@ -158,7 +173,7 @@
         script.dataset.communityTurnstile = "";
         script.onload = draw;
         document.head.appendChild(script);
-      } else setTimeout(draw, 250);
+      } else document.querySelector("script[data-community-turnstile]").addEventListener("load", draw, {once:true});
     };
     host.querySelectorAll("[data-vote]").forEach((button) =>
       button.addEventListener("click", async () => {
@@ -172,26 +187,14 @@
               body: JSON.stringify({ vote: button.dataset.vote }),
             },
           );
-          if (!response.ok) throw new Error("Vote was not saved");
-          render({
-            ...(await response.json()),
-            comments: [...commentsNode.querySelectorAll("article")].length
-              ? undefined
-              : [],
-          });
+          if (!response.ok) throw new Error(response.status === 429 ? "Voting limit reached. Try again later." : "Vote was not saved");
+          statusNode.textContent = "Vote saved";
           await load();
         } catch (error) {
           statusNode.textContent = error.message;
         } finally {
           button.disabled = false;
         }
-      }),
-    );
-    host.querySelectorAll('input[name="verification"]').forEach((radio) =>
-      radio.addEventListener("change", () => {
-        const social = radio.form.elements.verification.value === "social";
-        host.querySelector("[data-social]").hidden = !social;
-        host.querySelector("[data-spam-test]").hidden = social;
       }),
     );
     host
@@ -201,16 +204,14 @@
         statusNode.textContent = "Checking and posting…";
         const form = event.currentTarget;
         const values = new FormData(form);
-        const social = values.get("verification") === "social";
+        submit.disabled = true;
         const payload = {
           author_name: values.get("author_name"),
           body: values.get("body"),
           website: values.get("website"),
         };
-        if (social) {
-          payload.social_provider = values.get("social_provider");
-          payload.social_token = values.get("social_token");
-        } else
+        if (moderated) payload.request_moderation = true;
+        else
           payload.turnstile_token =
             window.turnstile && turnstileWidget !== null
               ? window.turnstile.getResponse(turnstileWidget)
@@ -232,24 +233,39 @@
                 spam_test_failed: "The spam test did not pass.",
                 social_verification_failed:
                   "That social account could not be verified.",
+                duplicate_comment: "This comment has already been submitted.",
+                too_many_links: "Use at most two links in your comment and none in the name.",
                 rate_limited: "Too many comments; please try again later.",
               }[data.error] || "Comment was not posted",
             );
           form.reset();
-          statusNode.textContent = "Comment posted.";
+          statusNode.textContent = data.pending ? "Sent for editorial review. Your comment is private until approved." : "Comment posted.";
           if (window.turnstile && turnstileWidget !== null)
             window.turnstile.reset(turnstileWidget);
           await load();
         } catch (error) {
           statusNode.textContent = error.message;
-        }
+        } finally { submit.disabled = false; }
       });
     load().catch((error) => {
       commentsNode.innerHTML = `<p class="community-muted">${esc(error.message)}</p>`;
     });
   }
 
+  function discussion(parent, type, id) {
+    const details = document.createElement("details");
+    const summary = document.createElement("summary");
+    summary.textContent = "Vote and comment";
+    const host = document.createElement("div");
+    details.append(summary, host);
+    parent.append(details);
+    details.addEventListener("toggle", () => {
+      if (details.open && !host.children.length) mount({host, type, id});
+    });
+  }
+
   window.UnverifiedCommunity = Object.freeze({
+    discussion,
     mount,
     fillTotals,
     wireVoteButtons,

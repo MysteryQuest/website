@@ -1,5 +1,33 @@
 [
-  {"id":"claim-uap-001","text":"Public institutions are maintaining formal UAP reporting and disclosure activity.","state":"supported","evidence_ids":["evidence-uap-001","evidence-uap-002"]},
-  {"id":"claim-uap-002","text":"Congressional pressure is part of the current disclosure process.","state":"supported","evidence_ids":["evidence-uap-002"]},
-  {"id":"claim-uap-003","text":"The reviewed public sources independently establish non-human technology.","state":"unsupported","evidence_ids":["evidence-uap-003"]}
+  {
+    "id": "claim-uap-001",
+    "text": "Public institutions are maintaining formal UAP reporting and disclosure activity.",
+    "state": "supported",
+    "evidence_ids": [
+      "evidence-uap-001",
+      "evidence-uap-002"
+    ],
+    "question": "Did NASA formally study UFO reports?",
+    "reason": "NASA set up an independent study and held a public meeting about unexplained sightings."
+  },
+  {
+    "id": "claim-uap-002",
+    "text": "Congressional pressure is part of the current disclosure process.",
+    "state": "supported",
+    "evidence_ids": [
+      "evidence-uap-002"
+    ],
+    "question": "Did Congress push for more UFO records?",
+    "reason": "The reporting traces calls from lawmakers for the Pentagon to release more records."
+  },
+  {
+    "id": "claim-uap-003",
+    "text": "The reviewed public sources independently establish non-human technology.",
+    "state": "unsupported",
+    "evidence_ids": [
+      "evidence-uap-003"
+    ],
+    "question": "Do these records prove non-human technology exists?",
+    "reason": "The records show an investigation. Witness accounts alone cannot tell us who built an object or how it works."
+  }
 ]

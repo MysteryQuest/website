@@ -1,5 +1,224 @@
 [
   {
+    "id": "case-uap-disclosure-convergence",
+    "slug": "uap-disclosure-convergence",
+    "title": "UAP disclosure: records, advocacy, and testimony",
+    "dek": "What public reporting establishes about the disclosure process—and where extraordinary claims still outrun the record.",
+    "topic": "UAP",
+    "status": "published",
+    "review": {
+      "human_reviewed": true,
+      "reviewer": "The Unverified File editorial review"
+    },
+    "published_at": "2026-05-22",
+    "updated_at": "2026-12-18",
+    "summary": "Government records, institutional reporting, and congressional activity establish an active UAP disclosure debate. They do not independently establish claims of non-human technology, which remain unverified in the sources reviewed here.",
+    "ai_disclosure": "Local AI assisted with source grouping, summarization, and connection suggestions. A human reviewed the public record, wording, citations, and publication state. AI output is not treated as evidence.",
+    "hero": {
+      "src": "https://science.nasa.gov/wp-content/uploads/2022/06/uap-meeting-2023-e1692299097471.jpeg?resize=1200,513",
+      "alt": "Members of NASA's UAP independent study team at a public meeting",
+      "credit": "NASA",
+      "source_url": "https://science.nasa.gov/uap/"
+    },
+    "related_event_ids": [],
+    "featured": true,
+    "claims": [
+      {
+        "id": "claim-uap-001",
+        "text": "Public institutions are maintaining formal UAP reporting and disclosure activity.",
+        "state": "supported",
+        "evidence_ids": [
+          "evidence-uap-001",
+          "evidence-uap-002"
+        ],
+        "question": "Did NASA formally study UFO reports?",
+        "reason": "NASA set up an independent study and held a public meeting about unexplained sightings."
+      },
+      {
+        "id": "claim-uap-002",
+        "text": "Congressional pressure is part of the current disclosure process.",
+        "state": "supported",
+        "evidence_ids": [
+          "evidence-uap-002"
+        ],
+        "question": "Did Congress push for more UFO records?",
+        "reason": "The reporting traces calls from lawmakers for the Pentagon to release more records."
+      },
+      {
+        "id": "claim-uap-003",
+        "text": "The reviewed public sources independently establish non-human technology.",
+        "state": "unsupported",
+        "evidence_ids": [
+          "evidence-uap-003"
+        ],
+        "question": "Do these records prove non-human technology exists?",
+        "reason": "The records show an investigation. Witness accounts alone cannot tell us who built an object or how it works."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "evidence-uap-001",
+        "type": "official-record",
+        "title": "NASA UAP independent study materials",
+        "description": "NASA documents its independent study and public meeting, establishing institutional study of UAP without endorsing an extraterrestrial explanation.",
+        "source_ids": [
+          "source-uap-nasa"
+        ],
+        "supports": [
+          "claim-uap-001"
+        ],
+        "limitations": "Institutional study confirms inquiry, not the origin of any specific observation."
+      },
+      {
+        "id": "evidence-uap-002",
+        "type": "reported-record",
+        "title": "Reporting on anticipated Pentagon releases",
+        "description": "Independent reporting describes continuing Defense Department release activity and policy attention.",
+        "source_ids": [
+          "source-uap-debrief",
+          "source-uap-space"
+        ],
+        "supports": [
+          "claim-uap-001",
+          "claim-uap-002"
+        ],
+        "limitations": "Reporting about anticipated releases must be revisited when the underlying records become available."
+      },
+      {
+        "id": "evidence-uap-003",
+        "type": "testimony",
+        "title": "Extraordinary public testimony and social claims",
+        "description": "Witness and commentator claims extend beyond what the reviewed institutional records independently verify.",
+        "source_ids": [
+          "source-uap-reddit"
+        ],
+        "supports": [],
+        "challenges": [
+          "claim-uap-003"
+        ],
+        "limitations": "User-generated discussion is useful for tracing claims, but is not independent corroboration."
+      }
+    ],
+    "sources": [
+      {
+        "id": "source-uap-nasa",
+        "title": "NASA Unidentified Anomalous Phenomena Independent Study",
+        "publisher": "NASA",
+        "url": "https://science.nasa.gov/uap/",
+        "kind": "primary",
+        "accessed_at": "2026-07-23"
+      },
+      {
+        "id": "source-uap-debrief",
+        "title": "A New Batch of Pentagon UAP Videos Will Soon Be Released",
+        "publisher": "The Debrief",
+        "url": "https://thedebrief.org/a-new-batch-of-pentagon-uap-videos-will-soon-be-released-heres-what-to-expect/",
+        "kind": "secondary",
+        "accessed_at": "2026-07-23"
+      },
+      {
+        "id": "source-uap-space",
+        "title": "The UFO files: what did we learn from the Pentagon's first big release?",
+        "publisher": "Space.com",
+        "url": "https://www.space.com/space-exploration/search-for-life/the-ufo-files-what-did-we-learn-from-the-pentagons-1st-big-release",
+        "kind": "secondary",
+        "accessed_at": "2026-07-23"
+      },
+      {
+        "id": "source-uap-reddit",
+        "title": "Public UAP discussion threads used to trace circulating claims",
+        "publisher": "Reddit r/UFOs",
+        "url": "https://www.reddit.com/r/UFOs/",
+        "kind": "user-generated",
+        "accessed_at": "2026-07-23"
+      },
+      {
+        "id": "source-aaro-history-vol1",
+        "title": "Historical Record Report, Volume 1 (2024)",
+        "url": "https://www.aaro.mil/Portals/136/PDFs/AARO_Historical_Record_Report_Volume_1_2024.pdf",
+        "publisher": "All-domain Anomaly Resolution Office",
+        "kind": "Follow-up reading · pending editorial assessment",
+        "accessed_at": "2026-12-18"
+      }
+    ],
+    "hypotheses": [
+      {
+        "id": "hyp-uap-001",
+        "title": "The present convergence is primarily institutional transparency activity",
+        "status": "plausible",
+        "description": "The strongest common thread is policy, reporting, and record release—not a demonstrated common physical cause.",
+        "would_change": "New primary records with independently verifiable sensor data tied to specific incidents."
+      },
+      {
+        "id": "hyp-uap-002",
+        "title": "The sources describe one coordinated non-human disclosure event",
+        "status": "not-established",
+        "description": "The reviewed materials do not establish that historical incidents, modern testimony, and current releases share one cause.",
+        "would_change": "Authenticated records that explicitly connect the incidents and survive independent technical review."
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2023-05-31",
+        "label": "NASA public meeting",
+        "description": "NASA's independent study team held a public meeting on its UAP work.",
+        "source_ids": [
+          "source-uap-nasa"
+        ]
+      },
+      {
+        "date": "2026-05-22",
+        "label": "Initial report published",
+        "description": "The Unverified File published an AI-assisted synthesis for editorial review.",
+        "source_ids": []
+      },
+      {
+        "date": "2026-07-23",
+        "label": "Evidence-first migration",
+        "description": "Claims, evidence, sources, hypotheses, and limitations were separated into a versioned case file.",
+        "source_ids": []
+      }
+    ],
+    "connections": [
+      {
+        "id": "connection-uap-rendlesham",
+        "title": "Rendlesham Forest reports",
+        "kind": "named-incident",
+        "strength": "preliminary",
+        "description": "The incident appears in disclosure discussions, but no reviewed source establishes a direct causal link to current releases.",
+        "href": "map.html"
+      },
+      {
+        "id": "connection-uap-government-media",
+        "title": "Government UAP media index",
+        "kind": "dataset",
+        "strength": "direct",
+        "description": "The evidence map and UAP alignment lab index official media and candidate related sightings.",
+        "href": "uap-alignments.html"
+      }
+    ],
+    "revisions": [
+      {
+        "date": "2026-12-18",
+        "editor": "AI-assisted research note · findings unchanged",
+        "summary": "We added a government review of historical reports. Which witness accounts can we match to a specific record? An unresolved case alone cannot identify an object’s origin.",
+        "source_id": "source-aaro-history-vol1"
+      },
+      {
+        "date": "2026-07-23",
+        "summary": "Restored the live UAP alignment map, node graph, ranked candidate connections, official media detail, and reporting-priority forecast zones inside the case report.",
+        "editor": "The Unverified File editorial review"
+      },
+      {
+        "date": "2026-07-23",
+        "summary": "Migrated the prior article into the evidence-first format; reduced unsupported connective language; added explicit claim states, source types, limitations, and AI disclosure.",
+        "editor": "The Unverified File editorial review"
+      }
+    ],
+    "narrative_html": "<h2>What is established</h2>\n<p>The public record supports a narrower conclusion than the broadest online discussion: UAP are a continuing subject of institutional study, reporting, and political scrutiny. NASA has published material from its independent study, while reporting has tracked additional Defense Department releases and congressional demands for transparency.</p>\n<p>That activity matters. It shows a durable public-policy and records question. It does not, by itself, identify the cause of a particular observation.</p>\n<h2>Where the record becomes uncertain</h2>\n<p>Historical incidents, personal testimony, whistleblower accounts, and claims about non-human technology are often presented together. The reviewed sources do not demonstrate that these reports share a cause or that the most extraordinary interpretations are independently corroborated.</p>\n<p>User-generated discussions are included to show how claims circulate and which connections warrant follow-up. They are leads, not confirmation.</p>\n<h2>Next reporting steps</h2>\n<p>The most useful next step is document-level work: obtain each released record, preserve its provenance, connect it to a specific incident, and compare its sensor and witness data with plausible conventional explanations. This case remains open and will change as primary records become available.</p>",
+    "url": "case.html?slug=uap-disclosure-convergence"
+  },
+  {
     "id": "case-microtubules-anesthesia-and-quantum-consciousness-claims",
     "slug": "microtubules-anesthesia-and-quantum-consciousness-claims",
     "title": "Microtubules, anesthesia, and quantum-consciousness claims",
@@ -11,7 +230,7 @@
       "reviewer": "Site owner (publication approved)"
     },
     "published_at": "2026-07-27",
-    "updated_at": "2026-07-27",
+    "updated_at": "2026-12-18",
     "summary": "A 2024 rat experiment found that epothilone B delayed loss of righting reflex under isoflurane. That result supports further study of microtubules in anesthetic response, but it does not establish a quantum mechanism, an account of human consciousness, or a connection between consciousness and the universe.",
     "ai_disclosure": "AI assisted with source discovery and organization. The Lab presents the original study, related reporting, and methodological limits as separate records; AI output is not evidence and no broad consciousness claim is presented as a finding.",
     "hero": {},
@@ -24,7 +243,9 @@
         "state": "supported",
         "evidence_ids": [
           "evidence-quantum-consciousness-001"
-        ]
+        ],
+        "question": "Did a drug change how quickly rats responded to anesthesia?",
+        "reason": "In a study of eight male rats, the treated rats took 69 seconds longer on average to lose the reflex that lets them turn upright."
       },
       {
         "id": "claim-quantum-consciousness-002",
@@ -34,7 +255,9 @@
           "evidence-quantum-consciousness-001",
           "evidence-quantum-consciousness-002",
           "evidence-quantum-consciousness-003"
-        ]
+        ],
+        "question": "Did the rat study prove consciousness is quantum?",
+        "reason": "The researchers timed a reflex. They didn’t measure quantum activity or what the rats experienced."
       },
       {
         "id": "claim-quantum-consciousness-003",
@@ -43,7 +266,9 @@
         "evidence_ids": [
           "evidence-quantum-consciousness-001",
           "evidence-quantum-consciousness-003"
-        ]
+        ],
+        "question": "Can minds connect across the universe?",
+        "reason": "The experiment tested how rats reacted to an anesthetic. It never tested a connection between minds."
       }
     ],
     "evidence": [
@@ -149,6 +374,14 @@
         "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1730965/full",
         "kind": "critical review",
         "accessed_at": "2026-07-27"
+      },
+      {
+        "id": "source-neuropharmacology-41519196",
+        "title": "Follow-up study on anesthesia in mice (2026)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41519196/",
+        "publisher": "Neuropharmacology via PubMed",
+        "kind": "Follow-up reading · pending editorial assessment",
+        "accessed_at": "2026-12-18"
       }
     ],
     "hypotheses": [
@@ -218,6 +451,12 @@
     ],
     "revisions": [
       {
+        "date": "2026-12-18",
+        "editor": "AI-assisted research note · findings unchanged",
+        "summary": "A later paper looks at mice. The next question is whether the results carry across species and research teams. This paper does not settle how consciousness works.",
+        "source_id": "source-neuropharmacology-41519196"
+      },
+      {
         "date": "2026-07-27",
         "summary": "Opened a draft evidence workflow and companion Lab. Added the original study, the originating article, and independent methodological and critical-review context. No broad consciousness claim is published as a finding.",
         "editor": "The Unverified File evidence workflow"
@@ -230,204 +469,5 @@
     ],
     "narrative_html": "<h2>The claim under review</h2>\n<p>Popular Mechanics reports that a rat anesthesia study is a step toward a quantum theory of consciousness, and suggests that consciousness could be connected with consciousness across the universe. The article&#x27;s experimental anchor is a 2024 eNeuro paper on microtubule stabilization and isoflurane in rats.</p>\n<h2>What the original experiment found</h2>\n<p>The study measured the time until male rats lost their righting reflex while receiving isoflurane. Animals that had received epothilone B, a microtubule-stabilizing drug, reached that behavioral endpoint later on average than in the control condition. This supports the limited proposition that microtubules may be functionally relevant to this anesthetic response.</p>\n<h2>Why the broader inference does not follow</h2>\n<p>Loss of righting reflex is a conventional and useful animal proxy, not a direct measurement of conscious experience. The experiment did not measure quantum coherence in a brain, demonstrate quantum computation in microtubules, test a human subject, or define and test universe-wide consciousness. Reviews of anesthesia measurement and quantum-consciousness proposals identify those as distinct open problems.</p>\n<h2>Evidence workflow</h2>\n<p>This Lab keeps the source lineage visible: identify the experimental result, record its actual endpoint and limitations, then test each added interpretation against independent sources. A claim can advance only if it has a direct measurement, an operational definition, and independent replication. Until then, it remains a hypothesis or unsupported extension—not a conclusion.</p>",
     "url": "case.html?slug=microtubules-anesthesia-and-quantum-consciousness-claims"
-  },
-  {
-    "id": "case-uap-disclosure-convergence",
-    "slug": "uap-disclosure-convergence",
-    "title": "UAP disclosure: records, advocacy, and testimony",
-    "dek": "What public reporting establishes about the disclosure process—and where extraordinary claims still outrun the record.",
-    "topic": "UAP",
-    "status": "published",
-    "review": {
-      "human_reviewed": true,
-      "reviewer": "The Unverified File editorial review"
-    },
-    "published_at": "2026-05-22",
-    "updated_at": "2026-07-23",
-    "summary": "Government records, institutional reporting, and congressional activity establish an active UAP disclosure debate. They do not independently establish claims of non-human technology, which remain unverified in the sources reviewed here.",
-    "ai_disclosure": "Local AI assisted with source grouping, summarization, and connection suggestions. A human reviewed the public record, wording, citations, and publication state. AI output is not treated as evidence.",
-    "hero": {
-      "src": "https://science.nasa.gov/wp-content/uploads/2022/06/uap-meeting-2023-e1692299097471.jpeg?resize=1200,513",
-      "alt": "Members of NASA's UAP independent study team at a public meeting",
-      "credit": "NASA",
-      "source_url": "https://science.nasa.gov/uap/"
-    },
-    "related_event_ids": [],
-    "featured": true,
-    "claims": [
-      {
-        "id": "claim-uap-001",
-        "text": "Public institutions are maintaining formal UAP reporting and disclosure activity.",
-        "state": "supported",
-        "evidence_ids": [
-          "evidence-uap-001",
-          "evidence-uap-002"
-        ]
-      },
-      {
-        "id": "claim-uap-002",
-        "text": "Congressional pressure is part of the current disclosure process.",
-        "state": "supported",
-        "evidence_ids": [
-          "evidence-uap-002"
-        ]
-      },
-      {
-        "id": "claim-uap-003",
-        "text": "The reviewed public sources independently establish non-human technology.",
-        "state": "unsupported",
-        "evidence_ids": [
-          "evidence-uap-003"
-        ]
-      }
-    ],
-    "evidence": [
-      {
-        "id": "evidence-uap-001",
-        "type": "official-record",
-        "title": "NASA UAP independent study materials",
-        "description": "NASA documents its independent study and public meeting, establishing institutional study of UAP without endorsing an extraterrestrial explanation.",
-        "source_ids": [
-          "source-uap-nasa"
-        ],
-        "supports": [
-          "claim-uap-001"
-        ],
-        "limitations": "Institutional study confirms inquiry, not the origin of any specific observation."
-      },
-      {
-        "id": "evidence-uap-002",
-        "type": "reported-record",
-        "title": "Reporting on anticipated Pentagon releases",
-        "description": "Independent reporting describes continuing Defense Department release activity and policy attention.",
-        "source_ids": [
-          "source-uap-debrief",
-          "source-uap-space"
-        ],
-        "supports": [
-          "claim-uap-001",
-          "claim-uap-002"
-        ],
-        "limitations": "Reporting about anticipated releases must be revisited when the underlying records become available."
-      },
-      {
-        "id": "evidence-uap-003",
-        "type": "testimony",
-        "title": "Extraordinary public testimony and social claims",
-        "description": "Witness and commentator claims extend beyond what the reviewed institutional records independently verify.",
-        "source_ids": [
-          "source-uap-reddit"
-        ],
-        "supports": [],
-        "challenges": [
-          "claim-uap-003"
-        ],
-        "limitations": "User-generated discussion is useful for tracing claims, but is not independent corroboration."
-      }
-    ],
-    "sources": [
-      {
-        "id": "source-uap-nasa",
-        "title": "NASA Unidentified Anomalous Phenomena Independent Study",
-        "publisher": "NASA",
-        "url": "https://science.nasa.gov/uap/",
-        "kind": "primary",
-        "accessed_at": "2026-07-23"
-      },
-      {
-        "id": "source-uap-debrief",
-        "title": "A New Batch of Pentagon UAP Videos Will Soon Be Released",
-        "publisher": "The Debrief",
-        "url": "https://thedebrief.org/a-new-batch-of-pentagon-uap-videos-will-soon-be-released-heres-what-to-expect/",
-        "kind": "secondary",
-        "accessed_at": "2026-07-23"
-      },
-      {
-        "id": "source-uap-space",
-        "title": "The UFO files: what did we learn from the Pentagon's first big release?",
-        "publisher": "Space.com",
-        "url": "https://www.space.com/space-exploration/search-for-life/the-ufo-files-what-did-we-learn-from-the-pentagons-1st-big-release",
-        "kind": "secondary",
-        "accessed_at": "2026-07-23"
-      },
-      {
-        "id": "source-uap-reddit",
-        "title": "Public UAP discussion threads used to trace circulating claims",
-        "publisher": "Reddit r/UFOs",
-        "url": "https://www.reddit.com/r/UFOs/",
-        "kind": "user-generated",
-        "accessed_at": "2026-07-23"
-      }
-    ],
-    "hypotheses": [
-      {
-        "id": "hyp-uap-001",
-        "title": "The present convergence is primarily institutional transparency activity",
-        "status": "plausible",
-        "description": "The strongest common thread is policy, reporting, and record release—not a demonstrated common physical cause.",
-        "would_change": "New primary records with independently verifiable sensor data tied to specific incidents."
-      },
-      {
-        "id": "hyp-uap-002",
-        "title": "The sources describe one coordinated non-human disclosure event",
-        "status": "not-established",
-        "description": "The reviewed materials do not establish that historical incidents, modern testimony, and current releases share one cause.",
-        "would_change": "Authenticated records that explicitly connect the incidents and survive independent technical review."
-      }
-    ],
-    "timeline": [
-      {
-        "date": "2023-05-31",
-        "label": "NASA public meeting",
-        "description": "NASA's independent study team held a public meeting on its UAP work.",
-        "source_ids": [
-          "source-uap-nasa"
-        ]
-      },
-      {
-        "date": "2026-05-22",
-        "label": "Initial report published",
-        "description": "The Unverified File published an AI-assisted synthesis for editorial review.",
-        "source_ids": []
-      },
-      {
-        "date": "2026-07-23",
-        "label": "Evidence-first migration",
-        "description": "Claims, evidence, sources, hypotheses, and limitations were separated into a versioned case file.",
-        "source_ids": []
-      }
-    ],
-    "connections": [
-      {
-        "id": "connection-uap-rendlesham",
-        "title": "Rendlesham Forest reports",
-        "kind": "named-incident",
-        "strength": "preliminary",
-        "description": "The incident appears in disclosure discussions, but no reviewed source establishes a direct causal link to current releases.",
-        "href": "map.html"
-      },
-      {
-        "id": "connection-uap-government-media",
-        "title": "Government UAP media index",
-        "kind": "dataset",
-        "strength": "direct",
-        "description": "The evidence map and UAP alignment lab index official media and candidate related sightings.",
-        "href": "uap-alignments.html"
-      }
-    ],
-    "revisions": [
-      {
-        "date": "2026-07-23",
-        "summary": "Restored the live UAP alignment map, node graph, ranked candidate connections, official media detail, and reporting-priority forecast zones inside the case report.",
-        "editor": "The Unverified File editorial review"
-      },
-      {
-        "date": "2026-07-23",
-        "summary": "Migrated the prior article into the evidence-first format; reduced unsupported connective language; added explicit claim states, source types, limitations, and AI disclosure.",
-        "editor": "The Unverified File editorial review"
-      }
-    ],
-    "narrative_html": "<h2>What is established</h2>\n<p>The public record supports a narrower conclusion than the broadest online discussion: UAP are a continuing subject of institutional study, reporting, and political scrutiny. NASA has published material from its independent study, while reporting has tracked additional Defense Department releases and congressional demands for transparency.</p>\n<p>That activity matters. It shows a durable public-policy and records question. It does not, by itself, identify the cause of a particular observation.</p>\n<h2>Where the record becomes uncertain</h2>\n<p>Historical incidents, personal testimony, whistleblower accounts, and claims about non-human technology are often presented together. The reviewed sources do not demonstrate that these reports share a cause or that the most extraordinary interpretations are independently corroborated.</p>\n<p>User-generated discussions are included to show how claims circulate and which connections warrant follow-up. They are leads, not confirmation.</p>\n<h2>Next reporting steps</h2>\n<p>The most useful next step is document-level work: obtain each released record, preserve its provenance, connect it to a specific incident, and compare its sensor and witness data with plausible conventional explanations. This case remains open and will change as primary records become available.</p>",
-    "url": "case.html?slug=uap-disclosure-convergence"
   }
 ]

@@ -22,8 +22,9 @@ function renderSiteHeader() {
                 <div class="hidden xl:flex items-center gap-4 text-sm">
                     <a href="index.html" class="nav-link text-gray-300 hover:text-matrix-green transition-colors" data-page="home">Briefing</a>
                     <a href="case-files.html" class="nav-link text-gray-300 hover:text-matrix-green transition-colors" data-page="case-files">Case Files</a>
-                    <a href="blog.html" class="nav-link text-gray-300 hover:text-matrix-green transition-colors" data-page="blog">Evidence Desk</a>
-                    <a href="hoax.html" class="nav-link text-gray-300 hover:text-matrix-green transition-colors" data-page="hoax">Community Queue</a>
+                    <a href="archive.html" class="nav-link text-gray-300 hover:text-matrix-green transition-colors" data-page="archive">Evidence List</a>
+                    <a href="map.html" class="nav-link text-gray-300 hover:text-matrix-green transition-colors" data-page="map">Map</a>
+                    <a href="hoax.html" class="nav-link text-gray-300 hover:text-matrix-green transition-colors" data-page="hoax">True or Hoax?</a>
                     <a href="broadcasts.html" class="nav-link text-gray-300 hover:text-matrix-green transition-colors" data-page="broadcasts">Broadcasts</a>
                     <a href="methodology.html" class="nav-link text-gray-300 hover:text-matrix-green transition-colors" data-page="methodology">Methodology</a>
                     <a href="about.html" class="nav-link text-gray-300 hover:text-matrix-green transition-colors" data-page="about">About</a>
@@ -40,8 +41,9 @@ function renderSiteHeader() {
                 <div class="grid grid-cols-2 gap-2">
                     <a href="index.html" class="nav-link rounded-lg px-3 py-3 text-gray-200 bg-white/5" data-page="home">Briefing</a>
                     <a href="case-files.html" class="nav-link rounded-lg px-3 py-3 text-gray-200 bg-white/5" data-page="case-files">Case Files</a>
+                    <a href="archive.html" class="nav-link rounded-lg px-3 py-3 text-gray-200 bg-white/5" data-page="archive">Evidence List</a>
                     <a href="blog.html" class="nav-link rounded-lg px-3 py-3 text-gray-200 bg-white/5" data-page="blog">Evidence Desk</a>
-                    <a href="hoax.html" class="nav-link rounded-lg px-3 py-3 text-gray-200 bg-white/5" data-page="hoax">Community Queue</a>
+                    <a href="hoax.html" class="nav-link rounded-lg px-3 py-3 text-gray-200 bg-white/5" data-page="hoax">True or Hoax?</a>
                     <a href="broadcasts.html" class="nav-link rounded-lg px-3 py-3 text-gray-200 bg-white/5" data-page="broadcasts">Broadcasts</a>
                     <a href="methodology.html" class="nav-link rounded-lg px-3 py-3 text-gray-200 bg-white/5" data-page="methodology">Methodology</a>
                     <a href="about.html" class="nav-link rounded-lg px-3 py-3 text-gray-200 bg-white/5" data-page="about">About</a>
@@ -52,11 +54,12 @@ function renderSiteHeader() {
         </div>
     </nav>
     <nav class="xl:hidden fixed bottom-0 inset-x-0 z-[1000] bg-dark-charcoal/95 backdrop-blur-lg border-t border-matrix-green/30 pb-[env(safe-area-inset-bottom)]" aria-label="Mobile app navigation">
-      <div class="grid grid-cols-4">
+      <div class="grid grid-cols-5">
         <a href="index.html" class="nav-link flex flex-col items-center justify-center min-h-16 gap-1 text-[.68rem] text-gray-300" data-page="home"><i class="fas fa-newspaper text-base"></i><span>Briefing</span></a>
+        <a href="archive.html" class="nav-link flex flex-col items-center justify-center min-h-16 gap-1 text-[.68rem] text-gray-300" data-page="archive"><i class="fas fa-list text-base"></i><span>List</span></a>
         <a href="case-files.html" class="nav-link flex flex-col items-center justify-center min-h-16 gap-1 text-[.68rem] text-gray-300" data-page="case-files"><i class="fas fa-folder-open text-base"></i><span>Cases</span></a>
-        <a href="hoax.html" class="nav-link flex flex-col items-center justify-center min-h-16 gap-1 text-[.68rem] text-gray-300" data-page="hoax"><i class="fas fa-inbox text-base"></i><span>Queue</span></a>
-        <a href="blog.html" class="nav-link flex flex-col items-center justify-center min-h-16 gap-1 text-[.68rem] text-gray-300" data-page="blog"><i class="fas fa-map-location-dot text-base"></i><span>Evidence</span></a>
+        <a href="hoax.html" class="nav-link flex flex-col items-center justify-center min-h-16 gap-1 text-[.68rem] text-gray-300" data-page="hoax"><i class="fas fa-inbox text-base"></i><span>Vote</span></a>
+        <a href="map.html" class="nav-link flex flex-col items-center justify-center min-h-16 gap-1 text-[.68rem] text-gray-300" data-page="map"><i class="fas fa-map-location-dot text-base"></i><span>Map</span></a>
       </div>
     </nav>
     `;
@@ -72,8 +75,8 @@ function renderSiteHeader() {
         
         navLinks.forEach(link => {
             const page = link.getAttribute('data-page');
-            const evidenceChild = page === 'blog' && /(?:map|network|uap-alignments|uap-sightings)\.html/.test(currentPath);
-            const caseChild = page === 'case-files' && /archive\.html/.test(currentPath);
+            const evidenceChild = page === 'blog' && /(?:network|uap-alignments|uap-sightings)\.html/.test(currentPath);
+            const caseChild = page === 'case-files' && /case\.html/.test(currentPath);
             if (currentPath.includes(page + '.html') || evidenceChild || caseChild || (page === 'home' && (currentPath === '/' || currentPath.includes('index.html')))) {
                 link.classList.remove('text-gray-300');
                 link.classList.add('text-matrix-green', 'font-semibold');

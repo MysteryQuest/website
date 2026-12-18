@@ -70,3 +70,14 @@ body.evidence-page { margin: 0; background: radial-gradient(circle at 80% 0, rgb
   .page-hero { padding-top: 2.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *,*::before,*::after { animation-duration: .01ms !important; } }
+
+/* Claim checks */
+.evidence-page summary, #filters button { cursor: pointer; }
+.evidence-page summary { color: var(--signal); font-weight: 650; padding: .6rem 0; }
+#claims h3 { font-size: 1.55rem; }
+#claims p, #desk p { line-height: 1.6; margin: .7rem 0; }
+#claims a, #desk a { color: var(--signal); text-decoration: underline; }
+#count { color: var(--muted); padding: 1rem 0; }
+#desk { margin-top: 1rem; }
+.badge-refuted { color: #ff9999; border-color: #964646; }
+.weights dt { color: var(--signal); font-weight: bold; margin-top: .7rem; }

@@ -46,18 +46,19 @@
       Promise.all([
         fetch('api/cases.json?v=20260725-archive-records1').then(r=>{if(!r.ok)throw Error('Case index failed');return r.json()}),
         fetch('api/articles.json?v=20260725-archive-records1').then(r=>{if(!r.ok)throw Error('Report index failed');return r.json()}),
-        fetch(`${ARCHIVE_API}?limit=18&offset=0`).then(r=>{if(!r.ok)throw Error('Archive index failed');return r.json()})
+        fetch(`${ARCHIVE_API}?limit=18&offset=0`).then(r=>{if(!r.ok)throw Error('Archive index failed');return r.json()}).catch(()=>({items:[],total:0,failed:true}))
       ]).then(([cases,reports,archive])=>{
         const publishable=cases.filter(c=>c.status!=='demonstration');
         document.getElementById('cases').innerHTML=publishable.map(caseCard).join('')||'<p class="empty">No reviewed case files are currently published.</p>';
         UnverifiedCommunity.fillTotals(document.getElementById('cases'));
         UnverifiedCommunity.wireVoteButtons(document.getElementById('cases'));
         document.getElementById('report-total').textContent=`${reports.length} finished ${reports.length===1?'report':'reports'}`;
-        document.getElementById('reports-grid').innerHTML=reports.map(a=>`<a class="card" href="articles/${encodeURIComponent(a.slug)}.html"><div class="meta"><span class="badge">${esc(a.category)}</span><span>${esc(a.date||'')}</span></div><h3>${esc(a.title)}</h3><p>${esc(a.ai_summary||a.excerpt||'')}</p><div class="meta"><span>${(a.source_urls||[]).length} sources</span><span>${(a.connections||[]).length} connections</span><span>${(a.points_of_interest||[]).length} mapped places</span></div></a>`).join('')||'<p class="empty">No archive reports are currently published.</p>';
+        document.getElementById('reports-grid').innerHTML=reports.map(a=>`<a class="card" href="article.html?slug=${encodeURIComponent(a.slug)}"><div class="meta"><span class="badge">${esc(a.category)}</span><span>${esc(a.date||'')}</span></div><h3>${esc(a.title)}</h3><p>${esc(a.ai_summary||a.excerpt||'')}</p><div class="meta"><span>${(a.source_urls||[]).length} sources</span><span>${(a.connections||[]).length} connections</span><span>${(a.points_of_interest||[]).length} mapped places</span></div></a>`).join('')||'<p class="empty">No archive reports are currently published.</p>';
         document.getElementById('archive-record-total').textContent=`Showing ${archive.items.length} of ${Number(archive.total||0).toLocaleString()} records`;
         const archiveGrid=document.getElementById('archive-records-grid');
         archiveGrid.innerHTML=archive.items.map(archiveCard).join('')||'<p class="empty">No archive records are currently available.</p>';
-        UnverifiedCommunity.fillTotals(archiveGrid);
+        if(archive.failed) document.getElementById('archive-record-total').textContent="Archive unavailable. Try the evidence list again later.";
+        UnverifiedCommunity.wireVoteButtons(archiveGrid);
       }).catch(()=>{
         document.getElementById('cases').innerHTML='<p class="empty">Case index is temporarily unavailable.</p>';
         document.getElementById('reports-grid').innerHTML='<p class="empty">Report archive is temporarily unavailable.</p>';

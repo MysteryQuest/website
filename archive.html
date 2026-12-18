@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Case Files: Public Event Archive - The Unverified File</title>
+    <title>Case Files: Evidence list - The Unverified File</title>
     <meta
       name="description"
       content="The searchable public-event archive within The Unverified File case-file system."
@@ -130,7 +130,7 @@
         <h1
           class="archive-title text-5xl md:text-7xl font-bold text-white leading-none mb-6"
         >
-          Public Event Archive
+          Evidence list
         </h1>
         <p class="text-lg md:text-xl text-gray-300 leading-8 max-w-3xl">
           Investigations and public case records ranked by attributable sources,
@@ -142,27 +142,6 @@
     </header>
 
     <main class="container mx-auto max-w-7xl px-4 py-12">
-      <section aria-labelledby="investigations-heading" class="mb-16">
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
-          <div>
-            <p class="archive-kicker text-xs text-matrix-green mb-2">
-              Editorial reports
-            </p>
-            <h2
-              id="investigations-heading"
-              class="archive-title text-3xl md:text-4xl font-bold"
-            >
-              Published investigations
-            </h2>
-          </div>
-          <span id="report-count" class="text-sm text-gray-400">Loading…</span>
-        </div>
-        <div
-          id="investigation-grid"
-          class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"
-        ></div>
-      </section>
-
       <section aria-labelledby="cases-heading">
         <div class="grid lg:grid-cols-[1fr_auto] gap-8 items-end mb-8">
           <div>
@@ -176,8 +155,7 @@
               All map sightings and case records
             </h2>
             <p class="text-gray-300 mb-2">
-              This is the complete searchable D1 corpus used by the evidence
-              map, including records without publishable coordinates.
+              Search by name or place. <a href="map.html">Open map</a> · <a href="hoax.html">True or Hoax?</a>
             </p>
             <p id="ranking-note" class="text-gray-400 max-w-3xl">
               Loading ranking methodology…
@@ -242,6 +220,27 @@
           </button>
         </div>
       </section>
+      <section aria-labelledby="investigations-heading" class="mb-16">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
+          <div>
+            <p class="archive-kicker text-xs text-matrix-green mb-2">
+              Editorial reports
+            </p>
+            <h2
+              id="investigations-heading"
+              class="archive-title text-3xl md:text-4xl font-bold"
+            >
+              Published investigations
+            </h2>
+          </div>
+          <span id="report-count" class="text-sm text-gray-400">Loading…</span>
+        </div>
+        <div
+          id="investigation-grid"
+          class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"
+        ></div>
+      </section>
+
     </main>
 
     <div id="footer-container"></div>
@@ -252,9 +251,7 @@
     <script>
       const API =
         "https://unverified-file-privacy-api.nullrecords.workers.dev/api/v1";
-      const PAGE_SIZE = window.matchMedia("(max-width: 767px)").matches
-        ? 24
-        : 100;
+      const PAGE_SIZE = 24;
       let offset = 0;
       let total = 0;
       let loaded = 0;
@@ -310,7 +307,7 @@
           grid.innerHTML = articles
             .map(
               (article, index) => `
-                    <a href="articles/${encodeURIComponent(article.slug)}.html" class="case-card rounded-xl overflow-hidden group">
+                    <a href="article.html?slug=${encodeURIComponent(article.slug)}" class="case-card rounded-xl overflow-hidden group">
                         <img class="case-image w-full" src="${safeImage(article.images?.[0]?.src)}" alt="${escapeHtml(article.images?.[0]?.alt || article.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='splash.webp'">
                         <div class="p-6">
                             <div class="flex justify-between gap-4 mb-3 text-xs"><span class="archive-kicker text-matrix-green">D-LOG ${String(index + 1).padStart(3, "0")}</span><span class="text-gray-500">${escapeHtml(article.readTime)}</span></div>
@@ -351,10 +348,14 @@
                             <span><i class="fas fa-diagram-project text-matrix-green mr-1"></i>${item.connection_count || 0} connections</span>
                             <span><i class="fas fa-link text-cyan-300 mr-1"></i>${item.source_count || 0} sources</span>
                         </div>
+                        <div class="community-votes" data-community-vote-group data-target-type="event" data-target-id="${escapeHtml(item.id)}">
+                          <button data-community-vote="real">Real</button><button data-community-vote="hoax">Hoax</button>
+                          <span role="status" data-community-vote-status></span>
+                        </div>
                         <div class="community-list-totals mb-5" data-community-totals data-target-type="event" data-target-id="${escapeHtml(item.id)}"><span>✓ ${Number(item.real_votes || 0).toLocaleString()} real</span><span>? ${Number(item.hoax_votes || 0).toLocaleString()} hoax</span><span>◌ ${Number(item.comment_count || 0).toLocaleString()} comments</span></div>
                         <div class="flex items-center justify-between gap-3">
                             <a class="text-sm text-matrix-green hover:underline" href="network.html?id=${encodeURIComponent(item.id)}">View evidence graph</a>
-                            <a class="text-sm text-gray-300 hover:text-white" href="detail.html?id=${encodeURIComponent(item.id)}">Case record →</a>
+                            <a class="text-sm text-gray-300 hover:text-white" href="detail.html?id=${encodeURIComponent(item.id)}#event-community">Comment →</a>
                         </div>
                     </div>
                 </article>`;
@@ -388,7 +389,7 @@
             "beforeend",
             data.items.map(renderCase).join(""),
           );
-          UnverifiedCommunity.fillTotals(grid);
+          UnverifiedCommunity.wireVoteButtons(grid);
           total = data.total;
           loaded += data.items.length;
           offset += data.items.length;
@@ -432,6 +433,7 @@
       document
         .getElementById("load-more")
         .addEventListener("click", () => loadCases(false));
+      document.getElementById("archive-search").value = new URLSearchParams(location.search).get("q") || "";
       Promise.all([loadInvestigations(), loadCases(true)]);
     </script>
   </body>
