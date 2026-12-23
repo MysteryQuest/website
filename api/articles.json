@@ -1,5 +1,72 @@
 [
   {
+    "id": "dlog-eb1708e80bf8fdd4",
+    "slug": "renewables-global-electricity-share-2025",
+    "title": "Did renewables supply more than a third of the world’s electricity in 2025?",
+    "date": "2026-12-23",
+    "event_date": null,
+    "author": "Project D-LOG Local AI",
+    "category": "Clean energy",
+    "investigation": {
+      "category": "Clean energy",
+      "question": "Did renewables supply more than a third of the world’s electricity in 2025?",
+      "why": "Confusing electricity with total energy changes the claim.",
+      "evidence": "Ember reports 33.8% and the IEA reports 34%.",
+      "context": "This is annual electricity output, including hydropower. It does not measure total energy use.",
+      "check": "Compare 2025 world generation shares at the same precision in each report.",
+      "finding": "Yes. The two estimates agree to the nearest percentage point and exceed one third."
+    },
+    "excerpt": "Two global reports put renewables just over one third. Wind and solar together accounted for about half of that share.",
+    "readTime": "3 min read",
+    "body": "### The short answer\n\nYes. For every 100 units of electricity generated worldwide in 2025, about 34 came from renewable sources. Wind and solar together supplied about 17 of those 100 units. The rest of the renewable share came from sources including hydropower.\n\n### What the numbers show\n\nThe International Energy Agency puts renewables at **34%** of global electricity generation in 2025. Ember reports **33.8%**, or 10,730 terawatt-hours. The two estimates agree when rounded to the nearest percentage point.\n\nThe margin matters here. One third is about 33.33%. Ember’s more precise figure clears that mark by roughly half a percentage point. A decade earlier, in 2015, both reports put the share at 23%.\n\n### What the headline leaves out\n\nElectricity is only part of the energy people use. Fuel burned directly in cars or furnaces falls outside this calculation. A claim about one third of all energy would need a different set of figures.\n\nThe global average also smooths over local peaks and shortages. To test whether renewables met demand on a particular grid during a windless evening, compare hourly generation and demand there, including storage and imports. The annual total cannot answer that question.\n\n### How to check it\n\nLook under Electricity supply in the IEA review and compare the global generation mix in Ember’s report. Use electricity actually generated over the year. The capacity printed on a turbine or panel measures potential power, which is a different quantity.",
+    "ai_summary": "Renewables produced roughly 34% of global electricity in 2025. That figure covers electricity generation only and cannot establish reliability on a local grid.",
+    "ai_confidence": "Preliminary",
+    "ai_key_findings": [
+      "IEA estimates 34% and Ember estimates 33.8%.",
+      "Both put the 2015 share at 23%.",
+      "Wind and solar supplied about 17% of global electricity in 2025."
+    ],
+    "source_urls": [
+      "https://www.iea.org/reports/global-energy-review-2026/electricity-supply/",
+      "https://ember-energy.org/app/uploads/2026/04/Global-Electricity-Review-2026.pdf"
+    ],
+    "images": [
+      {
+        "src": "https://unverifiedfile.com/images/content/renewable-share-2025.svg",
+        "alt": "Renewable share of world electricity rose from 23% in 2015 to 33.8% in 2025.",
+        "caption": "Share of worldwide electricity generation from renewable sources.",
+        "credit": "The Unverified File · Ember data",
+        "source_url": "https://ember-energy.org/app/uploads/2026/04/Global-Electricity-Review-2026.pdf"
+      }
+    ],
+    "connections": [],
+    "connection_overview": "Automated archive connections have not yet been editorially confirmed.",
+    "location": "Unknown",
+    "location_precision": "unknown",
+    "latitude": null,
+    "longitude": null,
+    "points_of_interest": [],
+    "matched_topics": [
+      "clean_energy"
+    ],
+    "research_model": "gemma4:e4b via alderaan.home",
+    "review_status": "preliminary",
+    "finding": {
+      "status": "supported",
+      "claim": "Did renewables supply more than a third of the world’s electricity in 2025?",
+      "reason": "Yes. The two estimates agree to the nearest percentage point and exceed one third."
+    },
+    "evidence_confidence": "supported",
+    "editorial_track": "investigation",
+    "claim_type": "strong_evidence",
+    "corroboration_verdict": "independently_corroborated",
+    "corroboration_score": 0.9,
+    "independent_source_domains": [
+      "ember-energy.org",
+      "iea.org"
+    ]
+  },
+  {
     "id": "dlog-b9d4269928cf1854",
     "slug": "charges-filed-in-connection-with-alex-pretti-s-death-in-minneapolis",
     "title": "Charges Filed in Connection with Alex Pretti's Death in Minneapolis",
