@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720" role="img" aria-labelledby="title desc">
+<title id="title">Renewables in global electricity generation</title>
+<desc id="desc">Renewable sources supplied 23 percent in 2015 and 33.8 percent in 2025, according to Ember.</desc>
+<rect width="960" height="720" fill="#102725"/>
+<g font-family="Arial, sans-serif" fill="#f6f6ea">
+<text x="66" y="151" font-size="53" font-weight="bold">Renewable electricity</text>
+<text x="68" y="207" font-size="36" fill="#bdd4ca">Share of global generation</text>
+<g font-size="54" font-weight="bold">
+<text x="68" y="310">2015</text><text x="890" y="310" text-anchor="end">23%</text>
+<text x="68" y="467">2025</text><text x="890" y="467" text-anchor="end" fill="#42eda3">33.8%</text>
+</g>
+<path d="M70 363h820M70 520h820" stroke="#37514f" stroke-width="54"/>
+<path d="M70 363h188.6" stroke="#e2eddf" stroke-width="54"/>
+<path d="M70 520h277.16" stroke="#42eda3" stroke-width="54"/>
+<text x="68" y="620" font-size="32" fill="#bdd4ca">Ember · Global Electricity Review 2026</text>
+</g></svg>

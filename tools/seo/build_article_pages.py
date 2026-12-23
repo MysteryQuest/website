@@ -11,9 +11,7 @@ Stdlib only. Run from anywhere:
 
     python3 tools/seo/build_article_pages.py
 
-It is also run by .github/workflows/static.yml before each Pages deploy, so
-articles added to api/articles.json (tools/research/synthesize_daily.py in the
-UnverifiedFile repo writes there) get static pages without a manual step.
+The Research Desk publisher runs this before pushing to branch-based Pages.
 """
 from __future__ import annotations
 
