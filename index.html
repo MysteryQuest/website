@@ -83,7 +83,7 @@
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="community.css" />
     <link rel="stylesheet" href="evidence-platform.css" />
-    <link rel="stylesheet" href="community.css" />
+    <link rel="stylesheet" href="home-media.css" />
     <script data-forgeweb-analytics>window.FW_ANALYTICS={"site": "unverifiedfile", "collector": "https://forgeweb-analytics.forgeweb-analytics-worker.workers.dev/collect"};
 /*! ForgeWeb Analytics | no cookies, no storage, no personal data */
 (function(w,d,n){var s=d.currentScript,c=w.FW_ANALYTICS||{};function a(k){return s&&s.getAttribute("data-"+k)}var t=c.site||a("site"),U=c.collector||a("collector"),L=c.local||(s&&s.hasAttribute("data-local"));if(!t||!U||n.webdriver)return;if(!L&&/^(localhost|127\.|\[::1\]|0\.0\.0\.0)/.test(location.hostname))return;function S(p){var l=location,q=new URLSearchParams(l.search),u={},r="";["source","medium","campaign","term","content"].forEach(function(k){var v=q.get("utm_"+k);if(v)u[k]=v.slice(0,100)});try{var h=new URL(d.referrer).hostname;if(h!==l.hostname)r=h}catch(e){}var b=JSON.stringify({s:t,p:p||l.pathname,r:r,u:u,w:screen.width});if(!(n.sendBeacon&&n.sendBeacon(U,new Blob([b],{type:"text/plain"}))))fetch(U,{method:"POST",body:b,keepalive:true,credentials:"omit"}).catch(function(){})}if(d.visibilityState==="prerender"){d.addEventListener("visibilitychange",function f(){if(d.visibilityState!=="prerender"){d.removeEventListener("visibilitychange",f);S()}})}else S();w.fwa=S})(window,document,navigator);</script>
@@ -100,10 +100,17 @@
     <a class="skip-link" href="#main">Skip to briefing</a>
     <div id="header-container"></div>
     <main id="main">
-      <header class="page-hero">
+      <section class="shell on-air" aria-label="Watch broadcasts" id="on-air" data-feature="MYCmRQzjYCk">
+        <div class="air-heading">
+          <h1 class="section-title">Broadcasts</h1>
+          <a href="broadcasts.html">All broadcasts →</a>
+        </div>
+        <div id="air-grid"><p>Loading broadcasts…</p></div>
+      </section>
+      <header class="page-hero home-briefing">
         <div class="shell">
           <p class="eyebrow">The Unverified File / Claim check</p>
-          <h1 class="display">What holds up?</h1>
+          <h2 class="display">What holds up?</h2>
           <p class="lede">One story can get the facts right and the conclusion wrong. Pick a claim and see what the evidence says.</p>
           <div class="actions">
             <a class="action" href="#checks">Check the claims ↓</a>
@@ -141,6 +148,7 @@
     <script src="js/footer.js?v=20260723-evidence1"></script>
     <script src="js/navigation.js"></script>
     <script src="js/community.js"></script>
-    <script src="js/claim-checks.js"></script>
+    <script src="js/home-media.js"></script>
+    <script src="js/claim-checks.js?v=article-images"></script>
   </body>
 </html>

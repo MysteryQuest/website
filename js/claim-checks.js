@@ -69,20 +69,52 @@
     const list = byId("desk");
     for (const a of articles.filter(a => a.review_status === "preliminary").slice(0, 5)) {
       const card = add(list, "article", "", "card");
+      const image = a.images?.find(item => item?.src && /^(https:\/\/|\/(?!\/)|images\/)/.test(item.src));
+      const figure = add(card, "figure", "", "desk-art");
+      const caption = add(figure, "figcaption", "");
+      const body = add(card, "div", "", "desk-copy");
+      const related = window.homeBroadcasts?.find(story =>
+        story.links.some(([,url]) => url === "article.html?slug=" + a.slug));
+      const sources = [image?.src, related?.thumbnail].filter(Boolean);
+      function loadPhoto() {
+        const src = sources.shift();
+        if (!src) {
+          figure.remove();
+          card.classList.add("text-only");
+          return;
+        }
+        const photo = document.createElement("img");
+        photo.alt = src === image?.src ? image.alt || "" : "Broadcast thumbnail";
+        photo.loading = "lazy";
+        photo.referrerPolicy = "no-referrer";
+        photo.onerror = () => {photo.remove();loadPhoto()};
+        photo.src = src;
+        figure.prepend(photo);
+        caption.replaceChildren();
+        if (src === image?.src && image.credit) {
+          if (/^https:\/\//.test(image.source_url || "")) {
+            const credit = add(caption, "a", image.credit+" ↗");
+            credit.href = image.source_url;
+            credit.rel = "noopener noreferrer";
+            credit.target = "_blank";
+          } else caption.textContent = image.credit;
+        } else if (related) caption.textContent = "Broadcast still";
+      }
+      loadPhoto();
       const review = a.investigation;
       const result = a.finding;
-      add(card, "p", a.date + " · " + a.category, "meta");
-      add(card, "h3", result?.claim || review?.question || a.title);
+      add(body, "p", a.date + " · " + a.category, "meta");
+      add(body, "h3", result?.claim || review?.question || a.title);
       if (review && ["supported", "refuted"].includes(result?.status) && result.claim && result.reason) {
-        add(card, "p", review.why);
-        add(card, "strong", result.status === "refuted" ? "Preliminary · False" : "Preliminary · Supported");
-        add(card, "p", result.reason);
-        add(card, "p", review.context);
+        add(body, "p", review.why);
+        add(body, "strong", result.status === "refuted" ? "Preliminary · False" : "Preliminary · Supported");
+        add(body, "p", result.reason);
+        add(body, "p", review.context);
       } else {
-        add(card, "p", "Archive · No claim-level verdict assigned.");
+        add(body, "p", "Archive · No claim-level verdict assigned.");
       }
-      add(card, "a", "Read the report →").href = "article.html?slug=" + encodeURIComponent(a.slug);
-      window.UnverifiedCommunity?.discussion(card, "case", "article-" + a.slug);
+      add(body, "a", "Read the report →").href = "article.html?slug=" + encodeURIComponent(a.slug);
+      window.UnverifiedCommunity?.discussion(body, "case", "article-" + a.slug);
     }
     if (!list.children.length) list.textContent = "No preliminary reports yet.";
   }
