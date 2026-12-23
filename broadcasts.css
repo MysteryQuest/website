@@ -1,0 +1,24 @@
+#main .page-hero{padding:clamp(2.5rem,6vw,5rem) 0 2rem}
+#main .section{padding-top:1.8rem}
+#sync,.broadcast-stats{margin-top:1.25rem;color:var(--muted);font-size:.83rem}
+.broadcast-controls,#platforms,.broadcast-stats,.editions,.research-links{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}
+.broadcast-controls input,.broadcast-controls select,#platforms button,.editions a{background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:.65rem .9rem;font:inherit;color:var(--ink);max-width:100%}
+.broadcast-controls input{flex:1;min-width:10rem}
+#platforms button{cursor:pointer}
+#platforms [aria-pressed=true]{background:var(--signal);color:var(--paper);font-weight:700}
+.broadcast-stats{justify-content:space-between;margin-bottom:1.1rem}
+#videos .card{display:flex;flex-direction:column;overflow:hidden;padding:0;min-width:0}
+#videos h2{font-size:1.42rem;overflow-wrap:anywhere}
+#videos .meta{color:var(--muted);font-size:.75rem}
+.broadcast-art{position:relative;display:grid;place-items:center;aspect-ratio:16/9;background:linear-gradient(135deg,#183127,#0d1311);overflow:hidden}
+.broadcast-art img{position:absolute;width:100%;height:100%;object-fit:cover}
+.broadcast-art span{z-index:1;position:absolute;left:.9rem;bottom:.8rem;padding:.22rem .55rem;background:#060b09eb;color:#fff;font-size:.76rem;border-radius:.3rem}
+.broadcast-copy{padding:1.15rem;display:flex;flex-direction:column;flex:1}
+.editions{margin-top:auto;padding-top:.8rem;gap:.5rem}
+.editions a{font-size:.85rem;padding:.5rem .65rem;text-decoration:none;background:var(--surface-raised)}
+.editions a:hover,.broadcast-controls :hover{border-color:var(--signal)}
+.research-links{border-top:1px solid var(--line);padding-top:.8rem;margin-top:1rem;gap:.55rem 1rem}
+.research-links a,.broadcast-stats a{color:var(--signal);font-size:.82rem;text-decoration:underline;text-underline-offset:.2em}
+#videos+.notice{margin:2rem 0}
+#main :focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+@media(max-width:680px){#videos{grid-template-columns:1fr}.broadcast-controls input{width:100%}}
