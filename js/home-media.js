@@ -41,7 +41,7 @@
       }
       add(poster, 'span', '▶ Watch on '+edition.platform+' ↗');
     }
-    const title = add(card, 'h2', '');
+    const title = add(card, 'h3', '');
     add(title, 'a', edition.title).href = edition.url;
     const links = add(card, 'div', '', 'air-links');
     add(links, 'a', edition.platform+' ↗').href = edition.url;
