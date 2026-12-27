@@ -1,11 +1,38 @@
 {
-  "updated": "2026-12-27T00:06:25Z",
+  "updated": "2026-12-27T18:20:38Z",
   "checked": {
-    "YouTube": "2026-12-27T00:06:25Z",
-    "Instagram": "2026-12-27T00:06:25Z",
-    "Publisher": "2026-12-27T00:06:25Z"
+    "YouTube": "2026-12-27T18:20:38Z",
+    "Instagram": "2026-12-27T18:20:38Z",
+    "Publisher": "2026-12-27T18:20:38Z"
   },
   "stories": [
+    {
+      "id": "legacy-12-220",
+      "title": "Real or Hoax? Oak Island Treasure #Shorts",
+      "thumbnail": "https://i.ytimg.com/vi/0FPlTusXrT4/hqdefault.jpg",
+      "editions": [
+        {
+          "platform": "Instagram",
+          "format": "Reel",
+          "title": "Real or Hoax? Oak Island Treasure",
+          "url": "https://www.instagram.com/reel/Dhdis2Bv7gt/",
+          "date": "2026-12-27T18:12:11Z"
+        },
+        {
+          "platform": "YouTube",
+          "format": "Short",
+          "date": "2026-12-24T17:02:57Z",
+          "url": "https://www.youtube.com/shorts/0FPlTusXrT4",
+          "title": "Real or Hoax? Oak Island Treasure #Shorts"
+        }
+      ],
+      "links": [
+        [
+          "Evidence record",
+          "hoax.html?id=legacy-12-220"
+        ]
+      ]
+    },
     {
       "id": "legacy-8-289",
       "title": "Real or Hoax? The Bell Witch #Shorts",
@@ -107,26 +134,6 @@
         }
       ],
       "links": []
-    },
-    {
-      "id": "legacy-12-220",
-      "title": "Real or Hoax? Oak Island Treasure #Shorts",
-      "thumbnail": "https://i.ytimg.com/vi/0FPlTusXrT4/hqdefault.jpg",
-      "editions": [
-        {
-          "platform": "YouTube",
-          "format": "Short",
-          "date": "2026-12-24T17:02:57Z",
-          "url": "https://www.youtube.com/shorts/0FPlTusXrT4",
-          "title": "Real or Hoax? Oak Island Treasure #Shorts"
-        }
-      ],
-      "links": [
-        [
-          "Evidence record",
-          "hoax.html?id=legacy-12-220"
-        ]
-      ]
     },
     {
       "id": "renewables-global-electricity-share-2025",
